@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Comparativo | Ecos de Papel</title>
+    
+    <!-- Fuentes premium de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconografía vintage -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS para maquetación -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: {
+                            DEFAULT: '#f5ece1', // Pergamino base
+                            card: '#fdfbf7',   // Pergamino claro
+                        },
+                        sepia: {
+                            dark: '#2d2722',   // Tinta oscura
+                            muted: '#6b6055',  // Tinta desgastada
+                            border: '#dcd3c4'  // Líneas decorativas
+                        },
+                        gold: {
+                            DEFAULT: '#c5a059', // Latón u oro viejo
+                            hover: '#b38e4a'
+                        },
+                        olive: {
+                            DEFAULT: '#55624c', // Verde oliva
+                            hover: '#444f3d'
+                        }
+                    },
+                    fontFamily: {
+                        serifTitle: ['"Playfair Display"', 'serif'],
+                        serifBody: ['"Lora"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-image: radial-gradient(#dcd3c4 1px, transparent 1px);
+            background-size: 32px 32px;
+            scroll-behavior: smooth;
+        }
+
+        /* Marcos y enmarcados clásicos */
+        .editorial-frame::before {
+            content: '';
+            position: absolute;
+            top: 8px; bottom: 8px; left: 8px; right: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            pointer-events: none;
+            border-radius: 4px;
+        }
+
+        /* Transición suave para las celdas del manuscrito */
+        .fade-transition {
+            transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Ocultar barra de scroll de forma elegante */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #fdfbf7;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c5a059;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="font-serifBody text-sepia-dark bg-paper min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <div class="editorial-frame relative w-full max-w-6xl bg-paper-card border border-sepia-border rounded-md shadow-2xl p-6 md:p-12 overflow-hidden">
+        
+        <!-- Adornos florales heráldicos en las esquinas -->
+        <span class="absolute top-4 left-6 text-gold text-2xl opacity-60 pointer-events-none select-none">❦</span>
+        <span class="absolute top-4 right-6 text-gold text-2xl opacity-60 pointer-events-none rotate-90 select-none">❦</span>
+        <span class="absolute bottom-4 left-6 text-gold text-2xl opacity-60 pointer-events-none -rotate-90 select-none">❦</span>
+        <span class="absolute bottom-4 right-6 text-gold text-2xl opacity-60 pointer-events-none rotate-180 select-none">❦</span>
+
+        <!-- CABECERA DE LA SECCIÓN -->
+        <header class="text-center mb-10 relative z-30">
+            <span class="text-xs uppercase tracking-[0.3em] text-olive font-semibold mb-2 block">Examen de la Evolución Moral</span>
+            <h1 class="font-serifTitle text-4xl md:text-5xl italic text-sepia-dark mb-4 leading-tight">El Espejo de las Épocas</h1>
+            <p class="text-sepia-muted max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+                Contrapón la severidad moral del pasado con la empatía y equilibrio del presente. Selecciona una de nuestras fábulas adaptadas para explorar el contraste de ideas.
+            </p>
+            
+            <!-- SELECTORES DE FÁBULA INTERACTIVOS -->
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <button onclick="switchFable(1)" id="btn-fable-1" class="px-5 py-2.5 rounded border border-gold text-sm font-semibold transition-all duration-300 bg-olive text-paper-card shadow-md">
+                    <i class="fa-solid fa-wheat-awn mr-2"></i> La Cigarra y la Hormiga
+                </button>
+                <button onclick="switchFable(2)" id="btn-fable-2" class="px-5 py-2.5 rounded border border-sepia-border text-sm font-semibold transition-all duration-300 hover:border-gold hover:bg-olive/10">
+                    <i class="fa-solid fa-crown mr-2"></i> El León y el Ratón
+                </button>
+                <button onclick="switchFable(3)" id="btn-fable-3" class="px-5 py-2.5 rounded border border-sepia-border text-sm font-semibold transition-all duration-300 hover:border-gold hover:bg-olive/10">
+                    <i class="fa-solid fa-wind mr-2"></i> El Viento y el Sol
+                </button>
+            </div>
+        </header>
+
+        <!-- TABLA COMPARATIVA EDITORIAL -->
+        <div class="relative z-20 mb-12">
+            <div class="overflow-x-auto custom-scrollbar border border-sepia-border rounded-lg bg-paper/20">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-olive text-paper-card font-serifTitle italic text-lg border-b border-sepia-border">
+                            <th class="p-4 w-1/5 min-w-[150px] border-r border-sepia-border/20 text-center">
+                                <i class="fa-solid fa-tags text-sm mr-2 text-gold"></i>Dimensión
+                            </th>
+                            <th class="p-4 w-2/5 min-w-[250px] border-r border-sepia-border/20">
+                                <i class="fa-solid fa-scroll text-sm mr-2 text-gold"></i>Tránsito Original (Tradición)
+                            </th>
+                            <th class="p-4 w-2/5 min-w-[250px]">
+                                <i class="fa-solid fa-feather-pointed text-sm mr-2 text-gold"></i>Esencia Moderna (Ecos)
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-table-body" class="fade-transition divide-y divide-sepia-border/40 text-sm md:text-base">
+                        <!-- Relleno dinámico mediante JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE RESULTADOS DE ANÁLISIS E INTERACCIÓN -->
+        <section class="border-t border-sepia-border/60 pt-10 relative z-20">
+            <div class="text-center mb-8">
+                <h3 class="font-serifTitle text-2xl md:text-3xl italic text-olive">El Veredicto de la Lectura</h3>
+                <p class="text-sepia-muted text-sm md:text-base mt-2">¿Cómo resuena este contraste en la comunidad de lectores? Sella tu voto e influye en las métricas en tiempo real.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tarjeta 1: ¿Cuál versión fue más creativa? -->
+                <div class="bg-paper border border-sepia-border/60 rounded p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-gold font-semibold block mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Ingenio Literario</span>
+                        <h4 class="font-serifTitle text-lg text-sepia-dark mb-3">¿Cuál versión es más creativa?</h4>
+                        <p class="text-xs text-sepia-muted mb-4">¿La rigurosa narrativa clásica o la innovadora reinterpretación ética?</p>
+                    </div>
+                    
+                    <!-- Barra de resultados dinámicos -->
+                    <div class="space-y-3 mt-4">
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span>Original (Tradición)</span>
+                                <span id="v1-pct-orig">40%</span>
+                            </div>
+                            <div class="w-full bg-sepia-border/30 h-2 rounded overflow-hidden">
+                                <div id="v1-bar-orig" class="bg-sepia-muted h-full transition-all duration-700" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold text-olive">
+                                <span>Moderna (Ecos de Papel)</span>
+                                <span id="v1-pct-mod">60%</span>
+                            </div>
+                            <div class="w-full bg-sepia-border/30 h-2 rounded overflow-hidden">
+                                <div id="v1-bar-mod" class="bg-olive h-full transition-all duration-700" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-3 pt-3 border-t border-sepia-border/40">
+                            <button onclick="castVote('creativity', 'orig')" class="px-3 py-1 bg-paper-card hover:bg-sepia-border/20 border border-sepia-border text-xs rounded transition-all"><i class="fa-solid fa-thumbs-up mr-1 text-sepia-muted"></i>Original</button>
+                            <button onclick="castVote('creativity', 'mod')" class="px-3 py-1 bg-olive hover:bg-olive-hover text-paper-card text-xs rounded transition-all"><i class="fa-solid fa-thumbs-up mr-1 text-gold"></i>Moderna</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: ¿Qué moraleja gustó más? -->
+                <div class="bg-paper border border-sepia-border/60 rounded p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-gold font-semibold block mb-2"><i class="fa-solid fa-balance-scale mr-1"></i>Juicio Ético</span>
+                        <h4 class="font-serifTitle text-lg text-sepia-dark mb-3">¿Qué moraleja resuena más?</h4>
+                        <p class="text-xs text-sepia-muted mb-4">¿Prefieres el pragmatismo absoluto o el llamado al cuidado colectivo?</p>
+                    </div>
+                    
+                    <div class="space-y-3 mt-4">
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span>La Disciplina Clásica</span>
+                                <span id="v2-pct-orig">35%</span>
+                            </div>
+                            <div class="w-full bg-sepia-border/30 h-2 rounded overflow-hidden">
+                                <div id="v2-bar-orig" class="bg-sepia-muted h-full transition-all duration-700" style="width: 35%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold text-olive">
+                                <span>El Cuidado Colectivo</span>
+                                <span id="v2-pct-mod">65%</span>
+                            </div>
+                            <div class="w-full bg-sepia-border/30 h-2 rounded overflow-hidden">
+                                <div id="v2-bar-mod" class="bg-olive h-full transition-all duration-700" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-3 pt-3 border-t border-sepia-border/40">
+                            <button onclick="castVote('moral', 'orig')" class="px-3 py-1 bg-paper-card hover:bg-sepia-border/20 border border-sepia-border text-xs rounded transition-all"><i class="fa-solid fa-heart mr-1 text-sepia-muted"></i>Clásica</button>
+                            <button onclick="castVote('moral', 'mod')" class="px-3 py-1 bg-olive hover:bg-olive-hover text-paper-card text-xs rounded transition-all"><i class="fa-solid fa-heart mr-1 text-gold"></i>Colectiva</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Elemento de mayor cambio -->
+                <div class="bg-paper border border-sepia-border/60 rounded p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-gold font-semibold block mb-2"><i class="fa-solid fa-code-compare mr-1"></i>Pilar de Ruptura</span>
+                        <h4 class="font-serifTitle text-lg text-sepia-dark mb-3">¿Qué pilar cambió más?</h4>
+                        <p class="text-xs text-sepia-muted mb-4">¿En qué dimensión encuentras el abismo de cambio más marcado?</p>
+                    </div>
+                    
+                    <div class="space-y-2 mt-4 text-xs">
+                        <div class="flex items-center justify-between p-2 bg-paper-card rounded border border-sepia-border/40 hover:border-gold transition-colors duration-300 cursor-pointer" onclick="castVote('change', 'context')">
+                            <span class="font-semibold"><i class="fa-solid fa-mountain text-olive mr-2"></i>El Entorno / Contexto</span>
+                            <strong id="v3-cnt-context" class="text-gold">14 votos</strong>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-paper-card rounded border border-sepia-border/40 hover:border-gold transition-colors duration-300 cursor-pointer" onclick="castVote('change', 'char')">
+                            <span class="font-semibold"><i class="fa-solid fa-mask text-olive mr-2"></i>Los Personajes</span>
+                            <strong id="v3-cnt-char" class="text-gold">9 votos</strong>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-paper-card rounded border border-sepia-border/40 hover:border-gold transition-colors duration-300 cursor-pointer" onclick="castVote('change', 'moral')">
+                            <span class="font-semibold"><i class="fa-solid fa-compass text-olive mr-2"></i>La Moraleja Aplicada</span>
+                            <strong id="v3-cnt-moral" class="text-gold">22 votos</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTIFICACIÓN DE ÉXITO ESTILO PARCHE VINTAGE (Reemplazo de alert) -->
+        <div id="toast-vintage" class="fixed bottom-6 right-6 bg-paper-card border-2 border-gold py-3 px-6 shadow-2xl rounded max-w-sm flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-500 z-50">
+            <i class="fa-solid fa-stamp text-gold text-2xl"></i>
+            <div>
+                <span class="text-xs uppercase font-bold text-gold block tracking-wider">Lacre Oficial</span>
+                <p id="toast-text" class="text-sm italic text-sepia-dark">Tu opinión ha quedado impresa en los códices.</p>
+            </div>
+        </div>
+
+        <!-- PIE DE PÁGINA EDITORIAL -->
+        <footer class="mt-12 pt-6 border-t border-sepia-border/40 text-[11px] text-sepia-muted flex items-center justify-between relative z-10">
+            <span>* Documento de análisis filológico y moral. Colección Ecos de Papel.</span>
+            <span class="text-gold"><i class="fa-solid fa-feather"></i> 1823 - 2026</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // BASE DE DATOS DE LAS COMPARATIVAS ENTRE FÁBULAS
+        const comparisonDatabase = {
+            1: { // La Cigarra y la Hormiga
+                rows: [
+                    {
+                        dim: "Personajes",
+                        orig: "La Cigarra (Perezosa, desprovista de previsión, dependiente) y la Hormiga (Egoísta, severa, pragmática, incansable).",
+                        mod: "La Cigarra (Artista de la comunidad, creadora de bienestar colectivo) y la Hormiga (Trabajadora previsora, empática y cooperativa)."
+                    },
+                    {
+                        dim: "Contexto",
+                        orig: "Un crudo invierno feudal donde la supervivencia física exige un trabajo físico sin pausa ni descanso creativo.",
+                        mod: "Un entorno contemporáneo que reconoce la importancia de la salud mental, el descanso y la economía de las ideas."
+                    },
+                    {
+                        dim: "Moraleja",
+                        orig: "El que no trabaja duro durante la bonanza carece de derecho a la compasión en la desgracia.",
+                        mod: "La subsistencia armónica requiere del esfuerzo del recolector y de la nutrición espiritual del creador de cultura."
+                    },
+                    {
+                        dim: "Mensaje",
+                        orig: "Utilitarismo absoluto. La vida solo se valida a través de la acumulación material y el castigo del ocio.",
+                        mod: "Cuidado colectivo. Un llamado a construir redes de apoyo donde el arte y la previsión convivan en balance."
+                    }
+                ]
+            },
+            2: { // El León y el Ratón
+                rows: [
+                    {
+                        dim: "Personajes",
+                        orig: "El León (Soberano, perdonador magnánimo, dependiente de su tamaño) y el Ratón (Débil, insignificante, asustadizo).",
+                        mod: "El León (Líder influyente, consciente de sus límites) y el Ratón (Especialista en resolver desafíos de precisión/microescala)."
+                    },
+                    {
+                        dim: "Contexto",
+                        orig: "Un reino animal regido estrictamente por el tamaño, el miedo, la fuerza muscular y la soberanía del más apto.",
+                        mod: "Un ecosistema interconectado donde las grandes estructuras flaquean y las pequeñas contribuciones marcan la diferencia."
+                    },
+                    {
+                        dim: "Moraleja",
+                        orig: "No se debe subestimar al humilde, pues los favores regresan multiplicados en el momento de mayor peligro.",
+                        mod: "Las jerarquías tradicionales son ilusorias; el talento específico vale más que la dominación forzada."
+                    },
+                    {
+                        dim: "Mensaje",
+                        orig: "Pragmatismo de supervivencia y reciprocidad obligada basada en la clemencia real.",
+                        mod: "Sinergia colaborativa. No existe eslabón pequeño en la cadena del conocimiento y resolución de problemas."
+                    }
+                ]
+            },
+            3: { // El Viento y el Sol
+                rows: [
+                    {
+                        dim: "Personajes",
+                        orig: "El Viento del Norte (Feroz, impetuoso, destructivo) y el Sol (Pasivo, persistente, radiante y caluroso).",
+                        mod: "El Viento del Norte (Líder autoritario, controlador por coerción) y el Sol (Mentor empático, facilitador de entornos seguros)."
+                    },
+                    {
+                        dim: "Contexto",
+                        orig: "Un duelo de egos climáticos librado a costa del bienestar de un viajero ajeno a la disputa de poder.",
+                        mod: "Una metáfora de la dinámica de trabajo y desarrollo: la presión contra el desarrollo guiado."
+                    },
+                    {
+                        dim: "Moraleja",
+                        orig: "La persuasión, la amabilidad y la constancia obtienen con agilidad lo que la fuerza bruta jamás alcanzará.",
+                        mod: "La motivación intrínseca (estimulada con empatía) desarma defensas mejor que las directrices coercitivas."
+                    },
+                    {
+                        dim: "Mensaje",
+                        orig: "La supremacía de la diplomacia natural frente a la ira descontrolada.",
+                        mod: "Seguridad psicológica. Lograr objetivos comunes respetando e inspirando el comportamiento voluntario."
+                    }
+                ]
+            }
+        };
+
+        // CONTADORES DE VOTOS LOCALES (Inicializados para demostración interactiva)
+        const voteSystem = {
+            creativity: { orig: 42, mod: 63 },
+            moral: { orig: 31, mod: 57 },
+            change: { context: 14, char: 9, moral: 22 }
+        };
+
+        // Cambiar de Fábula dinámicamente con transiciones
+        function switchFable(id) {
+            // Actualizar botones activos
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-fable-${i}`);
+                if (i === id) {
+                    btn.className = "px-5 py-2.5 rounded border border-gold text-sm font-semibold transition-all duration-300 bg-olive text-paper-card shadow-md";
+                } else {
+                    btn.className = "px-5 py-2.5 rounded border border-sepia-border text-sm font-semibold transition-all duration-300 hover:border-gold hover:bg-olive/10 text-sepia-dark";
+                }
+            }
+
+            const tbody = document.getElementById('comparison-table-body');
+            
+            // Efecto de desvanecimiento
+            tbody.style.opacity = '0';
+            tbody.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                tbody.innerHTML = '';
+                const fableData = comparisonDatabase[id];
+
+                fableData.rows.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-olive/5 transition-colors duration-200";
+                    tr.innerHTML = `
+                        <td class="p-4 border-r border-sepia-border/20 font-serifTitle italic text-olive font-semibold bg-paper/10 text-center text-sm md:text-base">${row.dim}</td>
+                        <td class="p-4 border-r border-sepia-border/20 text-sepia-muted text-justify text-sm md:text-base">${row.orig}</td>
+                        <td class="p-4 text-sepia-dark font-medium text-justify text-sm md:text-base">${row.mod}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                // Restaurar visibilidad
+                tbody.style.opacity = '1';
+                tbody.style.transform = 'translateY(0px)';
+            }, 300);
+        }
+
+        // Sistema dinámico de votos interactivos
+        function castVote(category, choice) {
+            const toast = document.getElementById('toast-vintage');
+            const toastMsg = document.getElementById('toast-text');
+
+            if (category === 'change') {
+                voteSystem.change[choice] += 1;
+                document.getElementById(`v3-cnt-${choice}`).innerText = `${voteSystem.change[choice]} votos`;
+                toastMsg.innerText = "Tu apreciación sobre el pilar de cambio ha sido registrada.";
+            } else {
+                voteSystem[category][choice] += 1;
+                const origCount = voteSystem[category].orig;
+                const modCount = voteSystem[category].mod;
+                const total = origCount + modCount;
+
+                const origPct = Math.round((origCount / total) * 100);
+                const modPct = Math.round((modCount / total) * 100);
+
+                const origPrefix = category === 'creativity' ? 'v1' : 'v2';
+                
+                // Actualizar interfaz con animaciones fluidas
+                document.getElementById(`${origPrefix}-pct-orig`).innerText = `${origPct}%`;
+                document.getElementById(`${origPrefix}-pct-mod`).innerText = `${modPct}%`;
+                document.getElementById(`${origPrefix}-bar-orig`).style.width = `${origPct}%`;
+                document.getElementById(`${origPrefix}-bar-mod`).style.width = `${modPct}%`;
+
+                toastMsg.innerText = "Voto de sintonía moral sellado de forma oficial.";
+            }
+
+            // Desplegar toast vintage
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Inicializar la tabla al cargar con La Cigarra y la Hormiga
+        window.onload = function() {
+            switchFable(1);
+        }
+    </script>
+</body>
+</html>
